@@ -1,18 +1,19 @@
-# Business Logic Documentation
+# Business Logic
 
-## Analytics & Aggregations
-The platform enforces a strict separation of concerns where **all mathematical computation occurs on the backend**. 
+The mathematical heart of the platform resides entirely within the Python backend, insulating the frontend from execution bottlenecks.
 
-### 1. Eliminating Division-by-Zero
-- **Logic**: Averages (like Average First Innings) are computed by `SUM(runs) // COUNT(matches)`. If `COUNT == 0`, Python natively throws `ZeroDivisionError`. The business logic catches this and intercepts with explicit `if count == 0: return None`.
+## 1. Division-By-Zero Handling
+Cricket statistics are fundamentally reliant on division (e.g., Strike Rate, Economy, Averages). 
+- **The Issue**: Querying a brand-new stadium with 0 matches results in a fatal `ZeroDivisionError` natively in Python.
+- **The Logic**: Before resolving *any* average, the engine inspects the total denominator. If `denominator <= 0`, it intentionally circumvents the calculation, explicitly returning `null` to the frontend mapping wrapper.
 
-### 2. Cap Rankings (Orange / Purple)
-- **Algorithm**:
-  - Group all deliveries by `season` and `batsman`/`bowler`.
-  - Calculate `SUM(batsman_runs)`.
-  - Apply `ORDER BY sum DESC`.
-  - Slice the `LIMIT 1` for each season to ascertain the definitive winner.
-- **Validation**: Bowlers are not credited with wickets derived from "run outs".
+## 2. Phase Run Dissection
+Matches are categorically split into three distinct strategic phases: Powerplay (1-6), Middle Overs (7-15), and Death Overs (16-20).
+- **The Logic**: The SQLAlchemy engine runs localized filter aggregations where `Delivery.over.between(1, 6)`. It dynamically calculates the aggregate sum across all matched fixtures, dividing by the fixture count to ascertain average tactical impact.
 
-### 3. Match Winner chronological sorting
-- **Logic**: Datasets often contain out-of-order IDs due to ingest inconsistencies. The business logic determines the final match of a tournament strictly by querying `MAX(Match.date)` clustered by `Match.season`.
+## 3. Cap Ranking Isolation
+Identifying the leading Run Scorer (Orange Cap) and Wicket Taker (Purple Cap).
+- **The Logic**: It is mathematically unsound to simply aggregate all runs. The logic actively filters out generic `extras` (like byes and leg-byes) ensuring only `batsman_runs` are credited. For bowlers, run-outs and retired-hurts are explicitly ignored in the dismissal filter. 
+
+## 4. Chronological Winners
+- **The Logic**: Often, seeded datasets have ID arrays that process out-of-order. If a user queries the "Winner of 2023", picking `MAX(match.id)` may result in a league-stage match. The logic specifically forces an `ORDER BY Match.date DESC` extraction per season to guarantee the actual Final is intercepted.

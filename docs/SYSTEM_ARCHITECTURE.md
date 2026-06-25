@@ -1,54 +1,46 @@
 # System Architecture
 
-## High Level Architecture
-The IPL Analytics Platform follows a classic Client-Server (2-Tier/3-Tier depending on deployment) RESTful architecture. The frontend is a Single Page Application (SPA) built in React, which communicates asynchronously via HTTP/JSON to a Python Flask API layer. The API layer interfaces with a relational database via an ORM.
+The IPL Analytics Platform employs a modern decoupled **Client-Server Architecture**.
 
-## Layered Architecture
-1. **Presentation Layer (Frontend)**: React, Recharts, Tailwind.
-2. **Controller/Routing Layer (Backend)**: Flask Blueprints (`app/routes/`).
-3. **Service/Analytics Layer (Backend)**: Centralized logic (`app/services/analytics.py`).
-4. **Data Access Layer (Backend)**: SQLAlchemy ORM models (`app/models.py`).
-5. **Data Layer**: SQLite Database.
+## Architecture Overview Diagram
 
-## Frontend Architecture
-- **Pages**: Top-level components mapped to routes (`Dashboard.tsx`, `VenueAnalytics.tsx`).
-- **Components**: Reusable UI elements (`ChartCard`, `KPICard`, `LoadingSkeleton`).
-- **API Lib**: Centralized fetch wrapper (`src/lib/api.ts`) defining TS Interfaces mapping directly to Backend JSON schemas.
-
-## Backend Architecture
-- **Blueprints**: The application uses Flask Blueprints to logically separate domains (players, teams, venues, trends).
-- **Service Pattern**: To prevent code duplication and ensure mathematical consistency, heavy aggregations are abstracted into `app/services/analytics.py`.
-
-## Data Processing Pipeline
-1. Raw CSVs are parsed by `seed.py` using Pandas.
-2. Data is normalized and ingested into the SQLite Database.
-3. The API requests trigger SQLAlchemy `GROUP BY` and `SUM` queries on the database.
-4. The Service Layer formats the query results, catching zero-division and missing data.
-5. JSON is emitted to the Client.
-
-## Request Lifecycle
-1. User clicks "Venue Analytics".
-2. React Router mounts the component and fires a `useEffect` calling `api.venues.getVenues()`.
-3. The HTTP GET request hits Flask `/api/venues`.
-4. The Blueprint invokes `get_all_venue_analytics()`.
-5. SQLAlchemy queries the Database, returning match counts and averages.
-6. Flask serializes the dict to JSON and returns a `200 OK`.
-7. React updates state and re-renders the Table/Charts.
-
-## Error Handling
-- **Backend**: `try/except` blocks wrap every API endpoint. Database errors trigger a `500 Internal Server Error`. Impossible math operations assign `None` instead of throwing exceptions.
-- **Frontend**: The API wrapper intercepts non-2xx responses and throws errors. Components use optional chaining (`?.`) and nullish coalescing (`?? 'N/A'`) to safely render missing data points.
-
-## Dependency Graph
 ```mermaid
 graph TD
-    UI[React Components] --> API[api.ts Wrapper]
-    API --> Flask[Flask Router]
-    Flask --> Analytics[Analytics Service]
-    Analytics --> ORM[SQLAlchemy Models]
-    ORM --> DB[(SQLite DB)]
+    Client[React Frontend Application]
+    API[Flask REST API]
+    Service[Analytics Engine]
+    ORM[SQLAlchemy]
+    DB[(SQLite Database)]
+
+    Client <-->|HTTP / JSON| API
+    API <-->|Method Calls| Service
+    Service <-->|Object Relational Mapping| ORM
+    ORM <-->|SQL Queries| DB
 ```
 
-## Scalability Considerations
-- **Database**: SQLite is highly performant for reads on a dataset of 100,000 rows, but lacks concurrency for high writes. The SQLAlchemy implementation allows swapping the URI to PostgreSQL seamlessly.
-- **Frontend**: Vite ensures highly optimized, chunk-split bundles for rapid delivery over CDNs.
+## 1. Frontend Architecture
+The presentation layer is built as a Single Page Application (SPA) using **React 18** and **Vite**.
+- **State Management**: Handled locally via React Hooks (`useState`, `useEffect`).
+- **Routing**: `react-router-dom` intercepts URL changes to seamlessly mount components without triggering browser reloads.
+- **Data Fetching**: A centralized API wrapper (`src/lib/api.ts`) constructs HTTP `fetch` requests, injecting global filter parameters (Season, Team, Venue) where applicable.
+
+## 2. Backend Architecture
+The backend is a **Flask** application serving purely as a JSON API, organized using the **Blueprint** pattern.
+- **Routing Layer**: Intercepts inbound HTTP requests and maps them to specific logic (e.g., `routes/venues.py`).
+- **Service Layer**: The `app/services/analytics.py` file acts as the ultimate source of truth, performing data aggregation.
+- **Data Access Layer**: `SQLAlchemy` translates Python objects into raw SQL statements.
+
+## 3. Request Lifecycle
+When a user requests Venue Analytics:
+1. The React Component `VenueAnalytics.tsx` mounts.
+2. An asynchronous call is dispatched to `/api/venues`.
+3. The Flask Venue Blueprint receives the request and extracts query parameters.
+4. The request is routed to `get_all_venue_analytics()` in the Service Layer.
+5. SQLAlchemy executes a `GROUP BY` query across the `Match` table in the SQLite database.
+6. The Service Layer parses the result, traps any zero-division errors, and formats a dictionary.
+7. Flask serializes the dictionary to JSON and returns a `200 OK`.
+8. React updates its state and mounts the UI.
+
+## 4. Security Model
+- **SQL Injection Prevention**: The system strictly avoids raw string execution. By leveraging SQLAlchemy's ORM, all dynamic parameters are safely sanitized before querying the database.
+- **Cross-Site Scripting (XSS)**: React natively escapes interpolated variables in the DOM, mitigating malicious injection payloads.

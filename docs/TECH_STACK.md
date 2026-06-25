@@ -1,35 +1,35 @@
-# Tech Stack
+# Technology Stack
 
-The IPL Analytics Platform relies on a modern, decoupled architecture.
+The platform is constructed using widely adopted, production-ready technologies to ensure ease of maintenance and high performance.
 
-## Frontend Framework
-- **React 18**: Core UI library.
-- **TypeScript**: Static typing for prop validation and API response mapping.
-- **Vite**: Ultra-fast build tool and development server.
+## Frontend Technologies
+| Technology | Purpose |
+|------------|---------|
+| **React 18** | Core user interface library for building component-driven architectures. |
+| **TypeScript** | Enforces static typing across the frontend, ensuring API responses match anticipated UI props. |
+| **Vite** | An ultra-fast build tool and development server with hot module replacement (HMR). |
+| **Tailwind CSS** | A utility-first CSS framework allowing rapid, inline styling without monolithic CSS files. |
+| **Recharts** | A composable charting library built natively on React components, used for all visual analytics. |
+| **Framer Motion** | A production-ready animation library providing smooth page transitions. |
+| **Lucide React** | A clean, consistent iconography set. |
 
-## Backend Framework
-- **Flask**: Lightweight Python WSGI web application framework routing API requests.
-- **Python 3.14**: Core programming language.
+## Backend Technologies
+| Technology | Purpose |
+|------------|---------|
+| **Python 3.14** | Core programming language powering the backend engine. |
+| **Flask** | A lightweight WSGI web application framework defining the RESTful API routes. |
+| **SQLAlchemy** | The Python SQL toolkit and Object Relational Mapper that abstracts database interactions. |
+| **Flask-CORS** | Extension allowing the React application (Port 5173) to communicate securely with Flask (Port 5000) locally. |
+| **Pandas** | Utilized during the data ingestion phase (`seed.py`) to rapidly parse massive CSV files into dataframes. |
 
-## Database & ORM
-- **SQLite**: Local relational database storing `matches` and `deliveries`.
-- **SQLAlchemy**: Python SQL toolkit and Object Relational Mapper utilized for all database querying and metric aggregations.
+## Database
+| Technology | Purpose |
+|------------|---------|
+| **SQLite** | A C-language library implementing a highly reliable, self-contained SQL database engine. Perfect for rapid development and read-heavy workloads. The ORM structure allows seamless swapping to **PostgreSQL** in production environments. |
 
-## Styling & Visualization
-- **Tailwind CSS**: Utility-first CSS framework for rapid UI development and responsive design.
-- **Lucide React**: Vector iconography.
-- **Recharts**: Composable charting library built on React components (Line, Bar, Pie, Radar charts).
-- **Framer Motion**: Production-ready animation library for React (page transitions, component mounting).
-
-## External Dependencies (NPM)
-- `react-router-dom`: Client-side routing.
-- `clsx` & `tailwind-merge`: Class merging utilities for dynamic styling.
-
-## External Dependencies (Python / PIP)
-- `Flask-CORS`: Handling Cross-Origin Resource Sharing.
-- `Pandas`: Utilized purely in data seeding scripts (`seed.py`) for CSV ingestion.
-
-## Development & Build Tools
-- **Node.js / npm**: Package management for the frontend.
-- **venv**: Virtual environment management for Python dependencies.
-- **TSC (TypeScript Compiler)**: Type checking during the build process.
+## Tooling & Operations
+| Technology | Purpose |
+|------------|---------|
+| **Git & GitHub** | Version control and repository hosting. |
+| **Node.js & npm** | Package management for the frontend ecosystem. |
+| **Python `venv`** | Virtual environment isolation to prevent dependency conflicts globally. |

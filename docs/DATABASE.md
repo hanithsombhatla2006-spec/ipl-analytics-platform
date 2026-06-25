@@ -1,12 +1,12 @@
-# Database Documentation
+# Database Architecture
 
-## Database Type
-Relational Database (SQLite local development, ready for PostgreSQL).
+The system utilizes a relational database structure initialized using **SQLAlchemy**. During local development, it is bound to SQLite (`ipl_analytics.db`), but the ORM abstraction allows seamless migration to PostgreSQL or MySQL.
 
-## Schema Diagram
+## Entity-Relationship Diagram
+
 ```mermaid
 erDiagram
-    MATCH ||--o{ DELIVERY : contains
+    MATCH ||--o{ DELIVERY : "1-to-Many"
     MATCH {
         int id PK
         int season
@@ -52,21 +52,18 @@ erDiagram
     }
 ```
 
-## Table Descriptions
+## Tables & Relationships
 
-### `Match`
-Contains metadata for every IPL match played.
-- **id**: Primary Key.
-- **season**: The year the tournament took place.
-- **win_by_runs / win_by_wickets**: Denotes the margin of victory. Used extensively in venue and team analytics.
+### `Match` Table
+The primary aggregate record for an entire game. 
+- **Keys**: `id` acts as the Primary Key.
+- **Constraints**: Enforces `season` and chronological `date` boundaries which are strictly utilized to define tournament caps and ultimate winners.
+- **Notable Columns**: `win_by_runs` and `win_by_wickets` are heavily utilized by the backend to calculate the Win Margin Distribution pie charts.
 
-### `Delivery`
-Contains ball-by-ball granular data.
-- **match_id**: Foreign Key linking to `Match`.
-- **batsman_runs**: Runs scored off the bat. Used for Orange Cap.
-- **total_runs**: Batsman runs + extras. Used for team totals.
-- **player_dismissed**: Used for computing bowler wickets (excluding run outs).
+### `Delivery` Table
+A highly granular, ball-by-ball ledger. A single `Match` ID will typically map to ~240 unique `Delivery` records.
+- **Keys**: `id` (PK), `match_id` (FK bounding the record to the `Match` table).
+- **Notable Columns**: `batsman_runs` exclusively tracks off-the-bat scores (for Orange Caps), whereas `total_runs` tracks team aggregates including wides/noballs.
 
-## Indexes
-- Implicit indexes on Primary Keys.
-- Frequent query filtering relies heavily on `match_id` in the `Delivery` table, making it a prime candidate for an explicit B-Tree index in production setups.
+## Data Processing
+The database is intentionally denormalized slightly (e.g., repeating strings for `team1` rather than linking to a dedicated `Team` dimension table). This directly matches the format of prevalent sports datasets (like Kaggle) allowing the `seed.py` ingestion script to load 150,000+ rows into SQLite via Pandas in seconds.
