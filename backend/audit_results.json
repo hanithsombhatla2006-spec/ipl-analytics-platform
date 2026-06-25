@@ -1,0 +1,427 @@
+{
+  "Dashboard Summary": {
+    "status": "SUCCESS",
+    "data": {
+      "best_bowling": {
+        "player": "Jofra Archer",
+        "wickets": 5
+      },
+      "highest_score": {
+        "player": "Quinton de Kock",
+        "runs": 176
+      },
+      "total_matches": 1092,
+      "total_players": 167,
+      "total_runs": 463012,
+      "total_teams": 14,
+      "total_wickets": 9132
+    }
+  },
+  "Team Stats (CSK)": {
+    "status": "SUCCESS",
+    "data": {
+      "away_losses": 49,
+      "away_wins": 66,
+      "bat_first_wins": 68,
+      "chase_wins": 59,
+      "home_losses": 47,
+      "home_wins": 62,
+      "losses": 96,
+      "matches": 224,
+      "name": "Chennai Super Kings",
+      "strength_index": 64.9,
+      "titles": 8,
+      "toss_wins": 111,
+      "win_pct": 57.1,
+      "wins": 128
+    }
+  },
+  "Venue Stats (Wankhede)": {
+    "status": "SUCCESS",
+    "data": {
+      "avg_first_innings_score": 217,
+      "avg_second_innings_score": 206,
+      "bat_first_wins": 55,
+      "field_first_wins": 56,
+      "highest_score": 279,
+      "lowest_score": 97,
+      "matches": 112,
+      "name": "Wankhede Stadium"
+    }
+  },
+  "Player Profile (V Kohli)": {
+    "status": "SUCCESS",
+    "data": {
+      "batting_average": 0.0,
+      "best_bowling": "0/0",
+      "boundary_percentage": 0,
+      "bowling_average": 0,
+      "consistency_score": 0,
+      "dot_ball_percentage": 0,
+      "economy": 0,
+      "fifties": 0,
+      "fours": 0,
+      "highest_score": 0,
+      "hundreds": 0,
+      "matches": 0,
+      "name": "V Kohli",
+      "player_of_match_awards": 0,
+      "runs": 0,
+      "runs_per_innings": 0,
+      "runs_vs_pace": 0,
+      "runs_vs_spin": 0,
+      "sixes": 0,
+      "strike_rate": 0,
+      "teams": [],
+      "wickets": 0
+    }
+  },
+  "Tournament Winners": {
+    "status": "SUCCESS",
+    "data": [
+      {
+        "season": 2008,
+        "winner": "Delhi Capitals"
+      },
+      {
+        "season": 2009,
+        "winner": "Chennai Super Kings"
+      },
+      {
+        "season": 2010,
+        "winner": "Sunrisers Hyderabad"
+      },
+      {
+        "season": 2011,
+        "winner": "Royal Challengers Bengaluru"
+      },
+      {
+        "season": 2012,
+        "winner": "Punjab Kings"
+      },
+      {
+        "season": 2013,
+        "winner": "Punjab Kings"
+      },
+      {
+        "season": 2014,
+        "winner": "Sunrisers Hyderabad"
+      },
+      {
+        "season": 2015,
+        "winner": "Delhi Capitals"
+      },
+      {
+        "season": 2016,
+        "winner": "Royal Challengers Bengaluru"
+      },
+      {
+        "season": 2017,
+        "winner": "Gujarat Lions"
+      },
+      {
+        "season": 2018,
+        "winner": "Royal Challengers Bengaluru"
+      },
+      {
+        "season": 2019,
+        "winner": "Chennai Super Kings"
+      },
+      {
+        "season": 2020,
+        "winner": "Sunrisers Hyderabad"
+      },
+      {
+        "season": 2021,
+        "winner": "Punjab Kings"
+      },
+      {
+        "season": 2022,
+        "winner": "Chennai Super Kings"
+      },
+      {
+        "season": 2023,
+        "winner": "Chennai Super Kings"
+      },
+      {
+        "season": 2024,
+        "winner": "Kolkata Knight Riders"
+      }
+    ]
+  },
+  "Tournament Runs": {
+    "status": "SUCCESS",
+    "data": [
+      {
+        "season": 2008,
+        "total_runs": 25084
+      },
+      {
+        "season": 2009,
+        "total_runs": 25494
+      },
+      {
+        "season": 2010,
+        "total_runs": 25216
+      },
+      {
+        "season": 2011,
+        "total_runs": 31283
+      },
+      {
+        "season": 2012,
+        "total_runs": 32593
+      },
+      {
+        "season": 2013,
+        "total_runs": 25115
+      },
+      {
+        "season": 2014,
+        "total_runs": 25434
+      },
+      {
+        "season": 2015,
+        "total_runs": 25528
+      },
+      {
+        "season": 2016,
+        "total_runs": 24892
+      },
+      {
+        "season": 2017,
+        "total_runs": 24908
+      },
+      {
+        "season": 2018,
+        "total_runs": 25336
+      },
+      {
+        "season": 2019,
+        "total_runs": 25676
+      },
+      {
+        "season": 2020,
+        "total_runs": 25168
+      },
+      {
+        "season": 2021,
+        "total_runs": 25761
+      },
+      {
+        "season": 2022,
+        "total_runs": 31136
+      },
+      {
+        "season": 2023,
+        "total_runs": 31766
+      },
+      {
+        "season": 2024,
+        "total_runs": 32622
+      }
+    ]
+  },
+  "Tournament Wickets": {
+    "status": "SUCCESS",
+    "data": [
+      {
+        "season": 2008,
+        "total_wickets": 440
+      },
+      {
+        "season": 2009,
+        "total_wickets": 504
+      },
+      {
+        "season": 2010,
+        "total_wickets": 506
+      },
+      {
+        "season": 2011,
+        "total_wickets": 635
+      },
+      {
+        "season": 2012,
+        "total_wickets": 580
+      },
+      {
+        "season": 2013,
+        "total_wickets": 483
+      },
+      {
+        "season": 2014,
+        "total_wickets": 482
+      },
+      {
+        "season": 2015,
+        "total_wickets": 539
+      },
+      {
+        "season": 2016,
+        "total_wickets": 496
+      },
+      {
+        "season": 2017,
+        "total_wickets": 565
+      },
+      {
+        "season": 2018,
+        "total_wickets": 497
+      },
+      {
+        "season": 2019,
+        "total_wickets": 492
+      },
+      {
+        "season": 2020,
+        "total_wickets": 515
+      },
+      {
+        "season": 2021,
+        "total_wickets": 508
+      },
+      {
+        "season": 2022,
+        "total_wickets": 649
+      },
+      {
+        "season": 2023,
+        "total_wickets": 616
+      },
+      {
+        "season": 2024,
+        "total_wickets": 625
+      }
+    ]
+  },
+  "Tournament Partnerships": {
+    "status": "SUCCESS",
+    "data": [
+      {
+        "match_id": 108,
+        "player1": "Virat Kohli",
+        "player2": "AB de Villiers",
+        "runs": 157
+      },
+      {
+        "match_id": 146,
+        "player1": "AB de Villiers",
+        "player2": "Virat Kohli",
+        "runs": 153
+      },
+      {
+        "match_id": 509,
+        "player1": "Sanju Samson",
+        "player2": "Jos Buttler",
+        "runs": 152
+      },
+      {
+        "match_id": 376,
+        "player1": "KL Rahul",
+        "player2": "Chris Gayle",
+        "runs": 150
+      },
+      {
+        "match_id": 659,
+        "player1": "MS Dhoni",
+        "player2": "Suresh Raina",
+        "runs": 144
+      },
+      {
+        "match_id": 824,
+        "player1": "Sanju Samson",
+        "player2": "Jos Buttler",
+        "runs": 143
+      },
+      {
+        "match_id": 532,
+        "player1": "Rishabh Pant",
+        "player2": "Shikhar Dhawan",
+        "runs": 142
+      },
+      {
+        "match_id": 1023,
+        "player1": "Sanju Samson",
+        "player2": "Jos Buttler",
+        "runs": 142
+      },
+      {
+        "match_id": 300,
+        "player1": "Quinton de Kock",
+        "player2": "Rohit Sharma",
+        "runs": 141
+      },
+      {
+        "match_id": 1009,
+        "player1": "Rohit Sharma",
+        "player2": "Suryakumar Yadav",
+        "runs": 140
+      },
+      {
+        "match_id": 736,
+        "player1": "Chris Gayle",
+        "player2": "Mayank Agarwal",
+        "runs": 138
+      },
+      {
+        "match_id": 920,
+        "player1": "Heinrich Klaasen",
+        "player2": "Abhishek Sharma",
+        "runs": 138
+      },
+      {
+        "match_id": 728,
+        "player1": "Shubman Gill",
+        "player2": "Gautam Gambhir",
+        "runs": 137
+      },
+      {
+        "match_id": 184,
+        "player1": "KL Rahul",
+        "player2": "Chris Gayle",
+        "runs": 136
+      },
+      {
+        "match_id": 238,
+        "player1": "Shikhar Dhawan",
+        "player2": "Rishabh Pant",
+        "runs": 136
+      },
+      {
+        "match_id": 860,
+        "player1": "Rohit Sharma",
+        "player2": "Quinton de Kock",
+        "runs": 136
+      },
+      {
+        "match_id": 50,
+        "player1": "Gautam Gambhir",
+        "player2": "Shubman Gill",
+        "runs": 135
+      },
+      {
+        "match_id": 217,
+        "player1": "KL Rahul",
+        "player2": "Chris Gayle",
+        "runs": 135
+      },
+      {
+        "match_id": 4,
+        "player1": "Chris Gayle",
+        "player2": "KL Rahul",
+        "runs": 133
+      },
+      {
+        "match_id": 842,
+        "player1": "Shikhar Dhawan",
+        "player2": "Rishabh Pant",
+        "runs": 133
+      }
+    ]
+  },
+  "Tournament Captains": {
+    "status": "SUCCESS",
+    "data": []
+  }
+}
